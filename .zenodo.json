@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "resource_type": {"id": "publication-preprint"},
+    "title": "Hamilton cycles in Cayley graphs of products of a p-group and a cyclic q-group",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "name": "Wu, Peiwei",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "name": "Peng, Qian",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+        },
+        "affiliations": []
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "name": "Peng, Qian",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+        },
+        "affiliations": [],
+        "role": {"id": "contactperson"}
+      }
+    ],
+    "publication_date": "2026-12-11",
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>Let P be a nontrivial finite p-group of order h and minimum generator number r. Let q be a prime distinct from p with q &gt; max{h − 1, (h/p)<sup>r</sup>}. For every a ≥ 1 and odd p, every connected undirected Cayley graph on the direct product of P and a cyclic group of order q<sup>a</sup> has a Hamilton cycle. The conclusion holds for p = 2 when the Frattini subgroup is central, and for any finite 2-group when some generator projects outside the Frattini subgroup and has cyclic coordinate prime to q. In particular the result covers the wreath product C<sub>3</sub> ≀ C<sub>3</sub> with a cyclic Sylow factor of prime q &gt; 729.</p><p>Signed Hamilton words on a generating basis give a spanning family of count vectors modulo q. For odd p, Hamilton paths with the same endpoints and different cyclic displacements can be interchanged in one layer while an exact-length product closes the remaining layers. For squarefree cyclic kernels, one can prescribe lifts of a marked generating tuple so that every Hamilton word of the fixed quotient has nongenerating voltage, even when all kernel primes are arbitrarily large.</p>",
+    "languages": [{"id": "eng"}],
+    "subjects": [
+      {"subject": "Cayley graphs"},
+      {"subject": "Hamilton cycles"},
+      {"subject": "Finite nilpotent groups"},
+      {"subject": "Cyclic covers"}
+    ],
+    "rights": [{"id": "cc-by-4.0"}, {"id": "mit"}]
+  },
+  "access": {"record": "public", "files": "public"},
+  "files": {"enabled": true, "default_preview": "main.pdf"}
+}

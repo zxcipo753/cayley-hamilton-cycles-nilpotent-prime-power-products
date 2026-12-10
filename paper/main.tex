@@ -1,0 +1,616 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6in,textheight=8.7in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Hamilton cycles in Cayley graphs of products of a p-group and a cyclic q-group},
+  pdfauthor={Peiwei Wu and Qian Peng},pdflang={en}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Cay}{Cay}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\wt}{\nu}
+\raggedbottom
+\title{Hamilton cycles in Cayley graphs of products\\
+of a \(p\)-group and a cyclic \(q\)-group}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(P\) be a finite \(p\)-group of order \(h>1\) with minimum generator
+number \(r\), and let \(q\ne p\) be a prime exceeding
+\(\max\{h-1,(h/p)^r\}\). For odd \(p\), every connected undirected Cayley
+graph on \(P\times C_{q^a}\) has a Hamilton cycle, for every \(a\ge1\).
+The conclusion also holds for \(p=2\) when the Frattini subgroup of \(P\)
+is central. Witte's directed Hamilton cycles on \(P\) give signed generator
+counts that span \(\F_q^r\). Cutting two such cycles at a common label
+allows the voltage to vary while the endpoint of a path stays fixed.
+We also construct squarefree cyclic covers in which every Hamilton cycle
+of a prescribed quotient fails to lift to a Hamilton cycle by repetition.
+\end{abstract}
+
+\section{Introduction}
+A Hamilton cycle in a quotient of a Cayley graph gives a natural candidate
+for a cycle in a larger group. Read the same labels upstairs. Each circuit
+through the quotient moves the initial vertex by a fixed element of the
+kernel, its \emph{voltage}. For a cyclic kernel of prime-power order, one
+needs only a voltage nonzero modulo the prime. The difficulty is to find
+such a circuit using the given generators. Even when they generate the
+whole group, the labels of a generating basis in the quotient can all
+have cyclic coordinate divisible by that prime.
+
+We write \(C_m=\Z/m\Z\) additively. For a finite group \(G\) and a symmetric
+generating set \(S=S^{-1}\), the edges of \(\Cay(G,S)\) join \(g\) to
+\(gs\), for \(s\in S\). Identity labels can be discarded. Write
+\(\Phi(P)\) for the Frattini subgroup of \(P\) and \(Z(P)\) for its centre.
+
+\begin{theorem}\label{thm:main}
+Let \(P\) be a nontrivial finite \(p\)-group of order \(h\) and minimum
+generator number \(r\). Let \(a\ge1\) be an integer and let \(q\ne p\) be a prime with
+\[
+                         q>\max\{h-1,(h/p)^r\}.
+\]
+If \(p\) is odd, every connected undirected Cayley graph on
+\(P\times C_{q^a}\) has a Hamilton cycle. The same holds for \(p=2\) if
+\(\Phi(P)\subseteq Z(P)\). For an arbitrary finite \(2\)-group \(P\),
+the conclusion holds for each symmetric generating set containing a label
+\((s,z)\) with \(s\notin\Phi(P)\) and \(q\nmid z\).
+\end{theorem}
+
+For \(P=C_3\wr C_3\) the derived group is \(C_3^2\), and the theorem applies
+for all primes \(q>729\) and all exponents \(a\) (Section~\ref{sec:examples}).
+
+Witte proved that every connected Cayley digraph of a nontrivial finite
+\(p\)-group has a directed Hamilton cycle~\cite{Witte}.
+Maghsoudi, Maru\v{s}i\v{c} and Miraftab prove Hamiltonicity for all connected
+undirected vertex-transitive graphs of prime-power order at least
+three~\cite[Theorem~1.1]{MMM}. For mixed orders, Ghaderpour and Witte Morris
+proved Hamiltonicity for finite nilpotent groups with cyclic commutator
+subgroup~\cite[Theorem~1.2]{GMnil}, and Morris and Wilk proved it for all
+Cayley graphs of order \(k\ell\ge3\) with \(\ell\) prime and
+\(k<48\)~\cite{MW}. For \(P\) a \(p\)-group and \(A\) abelian, Witte Morris
+proved that every connected Cayley digraph of \(P\times A\) has a Hamilton
+path~\cite[Theorem~1.2]{WMpath}. Closing a path in the product requires
+control of its endpoint in both factors.
+
+Signed generator counts and their determinants already serve as voltage
+tests in Witte Morris's 2015 preprint on \(A_5\times C_\ell\) for
+\(\ell\equiv1\pmod {30}\)~\cite[Lemma~2.11]{WMweights}. Morris and Wilk
+also distinguish irredundant and redundant projected generating sets
+in their treatment of order \(k\ell\)~\cite[Sections~3--4]{MW}.
+For a \(p\)-group quotient, Witte's theorem supplies a Hamilton word
+for every independent choice of signs on a generating basis. We use
+these choices twice, first to prove a uniform bound on the primes for
+which the determinant test can fail, then to change the voltage of a
+single path inside a layer.
+
+For connected vertex-transitive graphs on \(n\ge3\) vertices, Li and
+Methuku obtain an asymptotic lower bound on the circumference of
+\(n^{1-o(1)}\)~\cite[Theorem~1.2]{LM}. Ma and Zhao prove a lower bound
+\(cn\) for an absolute \(c>0\) and, for sufficiently large degree \(d\),
+a lower bound \((1-d^{-1/100})n\)~\cite[Theorem~1.1]{MZ}.
+Theorem~\ref{thm:main} gives length exactly \(h q^a\) for the specified
+Cayley graphs.
+
+\section{Hamilton words on a generating basis}\label{sec:words}
+A word in marked generators records each letter and its sign, even if
+two marks have the same image in a quotient. Its signed count vector
+\(\wt(W)\in\Z^r\) has \(i\)th entry equal to the number of positive
+occurrences of the \(i\)th letter minus the number of negative occurrences.
+A Hamilton word of length \(L\), read from the identity, returns there and
+has \(L\) distinct initial vertices of steps.
+
+We recall the counting argument behind the factor group
+lemma~\cite[Lemma~2.5]{GMnil}.
+Let \(K\lhd G\), fix lifts of the labels of a Hamilton word in \(G/K\),
+and write \(g_i\) for the product of its first \(i\) lifted labels.
+Thus \(g_0=1\) and \(v=g_L\in K\). Starting at \(k\in K\), the vertex
+at position \(i\) of traversal \(j\) is \(kv^j g_i\), for \(0\le i<L\).
+Distinct positions \(i\) have distinct images in \(G/K\). At a fixed
+position, two traversals agree precisely when their indices agree modulo
+\(\ord(v)\). The starting vertices over the identity split into the sets
+\(k\langle v\rangle\). Hence repetition partitions the vertices into
+closed lifts with
+\begin{equation}\label{eq:lift}
+  \text{length } L\ord(v), \qquad
+  \text{number of components } |K|/\ord(v).
+\end{equation}
+In particular, a generating voltage in a cyclic kernel gives a Hamilton
+cycle whenever the resulting length is at least three.
+
+A \emph{basis} \(s_1,\ldots,s_r\) of \(P\) is a tuple whose images form a
+basis of \(P/\Phi(P)\) over \(\F_p\). By the Burnside basis theorem,
+\(P/\Phi(P)\) is elementary abelian, and a tuple generates
+\(P\) exactly when its images span this quotient. Indeed, each maximal
+subgroup of a finite \(p\)-group is normal of index \(p\), so the quotient
+by their intersection embeds in a product of copies of \(C_p\). Any proper
+subgroup is contained in a maximal one. This also identifies \(r\) with
+the dimension of \(P/\Phi(P)\).
+
+For a sign vector \(\sigma\in\{-1,1\}^r\), the elements \(s_i^{\sigma_i}\)
+generate \(P\) as a semigroup, since each has finite order. Witte's
+theorem gives a directed Hamilton word \(W_\sigma\) in these letters.
+Every basis label occurs in \(W_\sigma\), since deleting any one leaves
+a proper subgroup. Write \(v_\sigma=\wt(W_\sigma)\). We may choose
+\(W_{-\sigma}\) by reversing \(W_\sigma\) and inverting its labels, so
+\(v_{-\sigma}=-v_\sigma\). For an involution the two marks have the
+same image in \(P\), but their lifts can have opposite cyclic coordinates.
+
+A single \(v_\sigma\) detects only twists outside its orthogonal
+hyperplane. To control every twist, we need a nonsingular minor for
+every generating basis. The signs force full rank over the reals, and
+the lengths of the words bound the primes that can destroy this rank.
+
+\begin{lemma}\label{lem:span}
+Each \(v_\sigma\) belongs to \(p\Z^r\). The vectors \(v_\sigma/p\) span
+\(\mathbb Q^r\), and the \(v_\sigma\) span \(\F_q^r\) for every prime
+\(q\ne p\) with \(q>(h/p)^r\).
+\end{lemma}
+\begin{proof}
+The word closes in \(P/\Phi(P)\). Since the images of the \(s_i\) are a
+basis, each signed count is zero modulo \(p\). If \(x\in\mathbb R^r\)
+is nonzero, choose \(\sigma_i\) to have the sign of \(x_i\) whenever
+\(x_i\ne0\). Every used letter then contributes a nonnegative term to
+\(x\cdot v_\sigma\), and each index in the support of \(x\) contributes
+strictly positively. Thus \(x\cdot v_\sigma>0\).
+
+It follows that some \(r\) divided rows \(v_\sigma/p\) have nonzero
+integer determinant \(D\). Each row has \(\ell_1\)-norm exactly \(h/p\),
+because all occurrences of a given letter have the same sign. By
+Hadamard's inequality,
+\[
+                1\le |D|\le \prod_{\text{rows }d}\|d\|_2
+                              \le (h/p)^r .
+\]
+That minor is invertible modulo \(q\), as is the scalar \(p\).
+\end{proof}
+
+For fixed words one can use the exact gcd of their maximal divided minors.
+The rows span modulo a prime \(q\ne p\) precisely when \(q\) does not
+divide this gcd. For instance, this allows some primes below the uniform
+bound in Lemma~\ref{lem:span}.
+
+If all basis lifts vanish modulo \(q\), every word in them has voltage
+divisible by \(q\). We shall use an extra generator to move between layers.
+Changing a path in just one layer must preserve its endpoint if the rest
+of the cycle is to stay in place.
+
+\begin{lemma}\label{lem:switch}
+Assume \(r\ge2\), \(q\) is odd, and the \(v_\sigma\) span \(\F_q^r\),
+with \(v_{-\sigma}=-v_\sigma\). Given \(0\ne w\in\F_q^r\), two of the
+directed Hamilton words have distinct pairings with \(w\) and the same
+sign in some coordinate \(j\). They give Hamilton paths \(U,U'\) from
+\(1\) to the same element \(s_j^{-\sigma_j}\) with
+\(w\cdot\wt(U)\ne w\cdot\wt(U')\) in \(\F_q\).
+\end{lemma}
+\begin{proof}
+Put \(f(\sigma)=w\cdot v_\sigma\). Spanning gives \(f(\sigma)\ne0\) for
+some \(\sigma\). Since \(q\) is odd, \(f(-\sigma)=-f(\sigma)\ne f(\sigma)\).
+Along a path between these vertices of the sign cube, there is an edge
+on which \(f\) changes. Its ends differ at one coordinate. Choose another
+coordinate \(j\). In both words cut at an occurrence of \(s_j^{\sigma_j}\),
+read the cycle starting just after that occurrence, and omit the cut edge.
+Left translation takes each new starting point to \(1\), with terminal
+point \(s_j^{-\sigma_j}\). In both count vectors we subtracted
+\(\sigma_j e_j\), where \(e_j\) is the \(j\)th coordinate vector.
+Their pairings remain distinct.
+\end{proof}
+
+\section{Closing the layers}\label{sec:layers}
+Put \(T=\{s_i^{\pm1}:1\le i\le r\}\). Cutting a suitable signed cycle
+as above gives a Hamilton path from \(1\) to any prescribed \(t\in T\).
+If the step to the next layer has first coordinate \(u\), a path followed
+by that step has first-coordinate displacement \(tu\). We need to return
+in exactly as many steps of this form as there are layers, even after
+the first endpoint has been fixed for a switch.
+
+\begin{lemma}\label{lem:growth}
+Let \(P\) be a group of odd order \(h>1\), let \(T\) be an inverse-closed
+generating set, and fix \(u\in P\). For \(F=Tu\), the set \(F^k\) of
+products of exactly \(k\) elements is \(P\) for every \(k\ge h-1\).
+If \(M\ge h\) and \(t_1\in T\) is prescribed, there exist
+\(t_2,\ldots,t_M\in T\) such that
+\begin{equation}\label{eq:return}
+                         (t_1u)(t_2u)\cdots(t_Mu)=1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(B=F^k\), with \(F^0=\{1\}\), every translate \(Bf\) has size
+\(|B|\). If \(|BF|=|B|\), all these translates are equal, and
+\(Bff'^{-1}=B\) for \(f,f'\in F\). In particular, \(f=tu\) and
+\(f'=t^{-1}u\) give \(Bt^2=B\). The right stabilizer of \(B\) is a
+subgroup. It contains \(t\) because \(t\) has odd order and is a power
+of \(t^2\). As \(T\) generates \(P\), the stabilizer is all of \(P\),
+forcing the nonempty set \(B\) to be \(P\).
+
+Thus the cardinalities increase by at least one at every step before
+reaching \(h\), and \(PF=P\) thereafter. Finally \(F^{M-1}=P\), so we
+can choose the last \(M-1\) factors to have product \((t_1u)^{-1}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(S\) be the prescribed symmetric set. Some label has cyclic coordinate
+a unit modulo \(q\), since the coordinates generate \(C_{q^a}\).
+The inequalities give \(q\ge h\) and \(q\ge3\). If \(P\) is cyclic,
+every such label is central, a case dealt with at the end of the proof.
+We may therefore assume \(r\ge2\) for the signed-word construction.
+
+Choose labels \((s_i,z_i)\in S\) over a basis of \(P\), and put
+\[
+           b=\min_{1\le i\le r}v_q(z_i),\qquad v_q(0)=a ,
+\]
+where the valuation on \(C_{q^a}\) is truncated at \(a\).
+If \(b=0\), the residues of the \(z_i\) form a nonzero vector over
+\(\F_q\). By Lemma~\ref{lem:span}, some signed Hamilton word has voltage
+\(\sum_i v_{\sigma,i}z_i\ne0\bmod q\). This voltage generates \(C_{q^a}\),
+so \eqref{eq:lift} gives a Hamilton cycle. This argument works for both
+parities of \(p\). In particular, if \(S\) contains a unit-coordinate
+label whose image in \(P/\Phi(P)\) is nonzero, that image extends to a
+basis using other labels of \(S\), giving \(b=0\).
+
+\smallskip\noindent\emph{Odd \(p\) and \(b\ge1\).}
+Choose a unit-coordinate label outside the chosen basis lifts. Multiplying
+the cyclic coordinate by a unit makes this label \((u,1)\) and preserves
+\(b\). Write \(M=q^b\). In \(P\times C_M\) the basis steps have zero
+cyclic coordinate. Traverse a translated Hamilton path in layer \(i\)
+with endpoint displacement \(t_i\in T\), then take \((u,1)\).
+This visits all \(h\) vertices in the layer and starts the next path at
+the correct translate. The \(M\) positive connector steps visit the
+layers in cyclic order. The resulting word is Hamilton in the quotient
+as soon as \eqref{eq:return} holds. Since \(M\ge q\ge h\),
+Lemma~\ref{lem:growth} gives that equality for any prescribed first
+endpoint. When \(b=a\), this is already the required cycle.
+
+Suppose \(1\le b<a\). Closing in \(P\times C_M\) leaves a cyclic kernel
+\(M C_{q^a}\) in the original group. The repeated quotient word can still
+have zero voltage there. We change just its first path, leaving every
+connector and each subsequent path fixed.
+
+Define \(w_i=(z_i/M)\bmod q\). This is well defined since \(Mq\mid q^a\),
+and \(w\ne0\) by the choice of \(b\). Take \(U,U'\) from
+Lemma~\ref{lem:switch}, prescribe their common endpoint as \(t_1\) in
+Lemma~\ref{lem:growth}, and fix one path for each remaining block.
+The two quotient words lift with first coordinate \(1\) and cyclic
+displacements \(\Delta,\Delta'\in M C_{q^a}\). Their only difference
+comes from the changed letters of the first path, so
+\begin{equation}\label{eq:change}
+ \frac{\Delta'-\Delta}{M}
+     \equiv w\cdot\bigl(\wt(U')-\wt(U)\bigr)\ne0\pmod q .
+\end{equation}
+One of \(\Delta/M,\Delta'/M\) is consequently a unit modulo \(q\).
+Its undivided displacement has order \(q^{a-b}\). Equation~\eqref{eq:lift}
+now gives a cycle of length \((hM)q^{a-b}=h q^a\).
+
+\smallskip\noindent\emph{A central unit-coordinate label.}
+Suppose \(g=(u,z)\in S\) with \(u\in Z(P)\) and \(q\nmid z\). Coprimality
+of the component orders gives
+\[
+ \langle g\rangle=\langle u\rangle\times C_{q^a},
+ \qquad (P\times C_{q^a})/\langle g\rangle\cong P/\langle u\rangle .
+\]
+In particular \(d=|\langle g\rangle|\ge3\).
+The quotient is a \(p\)-group. Its projected generators give a Hamilton
+path by Witte's theorem, with a single vertex or a single edge sufficient
+in quotient orders one and two. Lift this path consecutively to
+\(x_1,\ldots,x_m\). The \(g^i x_j\), for \(i\in C_d\) and
+\(1\le j\le m\), are all the vertices. Each column is a cycle of
+\(g\)-edges because \(g\) is central. Left translates of the lifted path
+join equal levels in adjacent columns.
+
+The resulting Cartesian product of a cycle and a path contains a spanning
+cycle. Start with the cycle in the first column. To join the next column,
+remove the vertical edge at the same two levels in both columns and insert
+the two horizontal edges between their ends. This joins two disjoint
+cycles into one. Alternate the level pairs \(0,1\) and \(1,2\) at successive
+joins, as in Figure~\ref{fig:splice}. The next required edge in the last
+column is always present, since its predecessor removed a different edge.
+This proves the assertion for cyclic \(P\). For \(p=2\) with
+\(\Phi(P)\subseteq Z(P)\), either some unit-coordinate label lies outside
+\(\Phi(P)\) in projection, giving the basis case, or any unit-coordinate
+label supplies the central element \(g\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=.44cm]
+ \foreach \y in {0,1,2}{\node[left] at (-.16,\y) {\small\(\y\)};}
+ \draw[thick] (0,1)--(0,2) (2,0)--(2,1);
+ \draw[densely dotted] (0,0)--(0,1) (1,0)--(1,2) (2,1)--(2,2);
+ \draw[thick] (0,0)--(1,0) (0,1)--(2,1) (1,2)--(2,2);
+ \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\fill (\x,\y) circle (1.4pt);}}
+\end{tikzpicture}
+\caption{Two consecutive joins in three columns. Dotted edges are removed.
+Each column retains its undisplayed arc from level \(2\) back to level \(0\).}
+\label{fig:splice}
+\end{figure}
+
+\section{A wreath product and explicit lifts}\label{sec:examples}
+Let \(V=\F_3^3\), let \(x\) rotate the coordinates, and put
+\(P=V\rtimes\langle x\rangle=C_3\wr C_3\). The shift \(x\) and the first
+coordinate vector \(y\) generate \(P\). Write \(D=x-I\) for the
+difference operator on \(V\). Since \(V\) and \(\langle x\rangle\) are
+abelian, the derived group is \(DV\), the plane of coordinate sum zero.
+Over \(\F_3\), \(D^2=I+x+x^2\) maps onto the diagonal line and \(D^3=0\).
+Thus the lower central series has orders \(81,9,3,1\). The abelianization
+records the shift and the coordinate sum independently and is \(C_3^2\).
+It follows that \(h=81\), \(r=2\), and \(P\) has class three.
+
+For every prime \(q>729\) and every \(a\ge1\), Theorem~\ref{thm:main}
+applies to \((C_3\wr C_3)\times C_{q^a}\). Its two distinct Sylow primes
+exclude the prime-power results of Witte and of Maghsoudi, Maru\v{s}i\v{c}
+and Miraftab. Its derived group \(C_3^2\) excludes the cyclic-commutator
+theorem. Dividing its order by either prime leaves a cofactor at least
+\(81\), beyond the range \(k<48\) of Morris and Wilk.
+
+Here is an explicit switch for this family. Use \([x,y]=x^{-1}y^{-1}xy\)
+and set \(u=[x,y]\). This element lies in \(DV=\Phi(P)\) and has nonzero
+commutator with \(x\), since \(D^2y\ne0\).
+For \(q=733\), take basis lifts with cyclic coordinates \(341q,682q\)
+modulo \(q^2\) and the extra label \((u,1)\). Consider the word
+\[
+                    B^9,\qquad B=yxyyxxyxx .
+\]
+The block product has order nine, with \(B^3=(1,1,1)\in V\).
+Its nine proper prefixes, including the empty one, represent distinct
+right cosets of \(\langle B\rangle\). Indeed, number the coordinates so
+that \(x e_i x^{-1}=e_{i+1}\), with \(y=e_0\). For a prefix \(g\) with
+shift \(k\in\{0,1,2\}\), the element \(B^k g\) belongs to \(V\), since \(B\) has
+shift \(2\). Modulo the diagonal line its last two coordinates minus
+its first are, in prefix order,
+\[
+(0,0),(2,2),(0,2),(2,1),(1,0),(2,0),(1,2),(0,1),(1,1).
+\]
+Thus \(B^9\) is Hamilton. Negating \(V\) changes the sign of \(y\).
+Reflecting the coordinates \(i\mapsto-i\) and sending \(x\) to \(x^{-1}\)
+changes the sign of \(x\). Both are automorphisms, so all four signed
+words are Hamilton. To obtain a path ending at
+\(t\in\{x,y,x^{-1},y^{-1}\}\), use negative signs except as needed to
+read \(t^{-1}\), cut at its first occurrence, and omit that edge. Use
+\(x\) as the endpoint in the first \(728\) layers, then take
+\(y,x,x,x^{-1},y^{-1}\) in that order. The return product in \(P\) is
+\(1\). The first path has counts \((-44,-36)\). Changing the sign of
+\(y\) in its word gives counts \((-44,36)\) and the same endpoint \(x\).
+The original paths have total counts \((-32166,-26316)\). Including
+the \(q\) connectors gives divided voltage
+\(1-341\cdot32166-682\cdot26316\equiv0\pmod q\). The change divided by \(q\) is
+\(72\cdot682\equiv726\pmod{733}\). The repaired word has voltage
+\(532158\) and its repeated lift visits all \(43\,520\,409\) vertices.
+
+Two other groups illustrate the minor criterion.
+Write \(H=H_3(\F_3)\) in coordinates with multiplication
+\[
+ (i,j,k)(i',j',k')=(i+i',j+j',k+k'+ij').
+\]
+Let \(x,y\) be the first two coordinate generators. Each signing of
+\((xxyxxyxyy)^3\) is Hamilton and has absolute counts \((15,12)\).
+The gcd of the maximal minors after division of the rows by \(3\) is \(40\).
+Take \(q=83\), basis coordinates \(9q,18q\), and the connector
+\(([x,y],1)\). Choose \(x\) as the first \(80\) endpoints, followed by
+\(y^{-1},x,y\), with the same cutting rule as for the wreath product.
+Changing the sign of \(y\) in the first word changes zero voltage to
+\(17q\). The quotient word has length \(2241\), and its lift has length
+\(186003\).
+
+For a rank-three example let \(P_{243}\) have coordinates
+\((a,b,c,u,v)\in\F_3^5\). To multiply, add coordinates and add the
+two further terms \(ab'\) and \(ac'\) to the fourth and fifth,
+respectively, with primes denoting the right factor. Bilinearity gives
+associativity. Commuting the first coordinate generator with the second
+and third gives the two independent central coordinate generators. The
+quotient by these is \(C_3^3\), so the group has rank three and derived
+group \(C_3^2\). Use letters \(a,b,c\) for the first three generators.
+Append \(cc,aa,ca\), respectively, to \(\mathtt{bcabaab}\) to form the
+three words \(A,B,C\). The word \(\bigl(AB^2(CB^2)^2\bigr)^3\) is
+Hamilton in each of the eight orientations of \(a,b,c\). Its absolute
+counts are \((123,81,39)\), and the divided minor gcd is \(57564\).
+At \(q=531457>81^3\), the all-negative
+word and cyclic coordinates \(1,5,17\) give voltage
+\(-123-5\cdot81-17\cdot39=-1191\), of order \(q^2\) modulo \(q^2\).
+The \(243\)-letter word thus certifies a cycle of length
+\(68\,634\,509\,912\,307\). The same minors also allow \(q=251\) for this
+basis. With cyclic coordinates \(152q,304q,456q\), use the connector
+\(([a,b],1)\) and \(248\) endpoints \(a\) followed by \(b^{-1},a,b\).
+Changing the sign of \(c\) in the first word gives voltage
+\(44427=177q\) modulo \(q^2\).
+
+The accompanying verifier checks the finite words, minors and displacements
+by integer arithmetic. It enumerates the vertices of each indicated
+quotient word and expands the \(186003\)-vertex lift in full.
+For the two larger groups with \(q=733\) and \(q=531457\), the orbit
+length follows from the checked voltage order and~\eqref{eq:lift}.
+The proofs of Theorem~\ref{thm:main} and the next proposition are analytic.
+
+\section{Obstructions to repetition and to layer closure}\label{sec:obstructions}
+With one cyclic prime, a single nonzero pairing suffices. With several
+primes, one word must have nonzero pairing at all of them. There are
+only finitely many Hamilton words in a fixed quotient, which allows
+a different prime to obstruct each possible count vector.
+
+\begin{proposition}\label{prop:crt}
+Let \(P\) be a finite group of order at least three, with \(r\ge2\)
+marked generators and their inverses, and suppose the indicated Cayley
+graph has a Hamilton cycle. Given a bound \(B\), there are a squarefree
+integer \(M>1\), coprime to \(|P|\) and with all prime factors greater
+than \(B\), and lifts of the generators to \(P\times C_M\) such that
+the lifts generate the product, every lift has nonzero cyclic coordinate,
+and no labelled Hamilton word on \(P\) has voltage generating \(C_M\).
+\end{proposition}
+\begin{proof}
+Translate words to start at \(1\), and let \(\mathcal H\subset\Z^r\) be
+their finite set of signed counts. For each \(v\in\mathcal H\) choose a
+distinct prime \(\ell_v>B\) not dividing \(|P|\). Choose a nonzero vector
+\(w_v\in\F_{\ell_v}^r\) perpendicular to \(v\). This is possible even
+when \(v\) is nonzero modulo \(\ell_v\), since \(r\ge2\). At a further
+prime satisfying the same restrictions prescribe the all-ones vector.
+Let \(M\) be the product of these primes. By the Chinese remainder theorem
+there is a tuple \(z\in C_M^r\) with exactly the prescribed residues.
+
+Lift generator \(s_i\) to \((s_i,z_i)\). At every prime factor of \(M\)
+at least one coordinate is nonzero, so the \(z_i\) generate \(C_M\).
+The extra prime makes each \(z_i\) nonzero in \(C_M\). The subgroup
+generated by the lifts projects onto both factors. Its order is divisible
+by their coprime orders, so it is the whole direct product. A Hamilton
+word with counts \(v\) has voltage \(v\cdot z=0\bmod\ell_v\).
+Equation~\eqref{eq:lift} gives at least \(\ell_v\) components.
+\end{proof}
+
+\paragraph{A squarefree example.}
+Take the standard marked generators \(a,b\) on \(C_3^2\). A Hamilton
+word has length nine and counts \((3m,3n)\). Then \(|m|+|n|\le3\)
+and \(m+n\) is odd. The pairs \((\pm3,0),(0,\pm3)\) for \((m,n)\)
+would require a word in a single generator, so their paths miss two
+rows or columns. The remaining possibilities give the six directions
+in Table~\ref{tab:crt}, up to simultaneous sign. To see that all are attained,
+write capitals for inverse letters. The words
+\(\mathtt{aabbaaBAB}\) and \((\mathtt{aab})^3\) have counts
+\((3,0)\) and \((6,3)\). Each visits the nine vertices, and coordinate
+interchanges and sign changes give the other counts.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\((m,n)\) & \((0,1)\) & \((1,-2)\) & \((1,0)\) & \((1,2)\) & \((2,-1)\) & \((2,1)\)\\
+Blocking prime \(\ell\) & 11 & 13 & 17 & 19 & 23 & 29\\
+\bottomrule
+\end{tabular}
+\caption{Each prime kills the two opposite count vectors in its column.}
+\label{tab:crt}
+\end{table}
+
+At the listed primes prescribe \((z_1,z_2)\equiv(-n,m)\pmod\ell\),
+and at \(31\) prescribe \((1,1)\). The resulting representatives are
+\[
+\begin{split}
+  M &=11\cdot13\cdot17\cdot19\cdot23\cdot29\cdot31=955049953,\\
+  (z_1,z_2)&=(797453425,284679604).
+\end{split}
+\]
+All twelve voltages have nontrivial gcd with \(M\). The resulting Cayley
+graph on \(C_3^2\times C_{955049953}\) has a Hamilton cycle. Indeed, the first lifted generator has
+order at least three, and the quotient by its cyclic subgroup is cyclic,
+generated by the image of the second label. Its consecutive powers give
+a spanning path, so the column construction of Section~\ref{sec:layers}
+applies. The obstruction concerns every word for this fixed projection.
+
+\paragraph{Two projections of one graph.}
+In \(G=H_3(\F_3)\times Q_8\), let \(a=(x,i)\) and \(b=(y,j)\) with \(x,y\)
+the first two Heisenberg generators and \(i,j\) the quaternion units.
+Their projections generate both factors, so coprimality gives
+\(\langle a,b\rangle=G\). Under projection to \(H_3(\F_3)\) the kernel
+is \(Q_8\), of exponent four. Equation~\eqref{eq:lift} bounds the length
+of every repeated quotient Hamilton word by \(27\cdot4=108\). The word
+\((\mathtt{aabaababb})^3\) attains this bound.
+
+Projection onto the abelianization of the same group gives a different
+answer. The kernel is
+\(\langle c\rangle\times\langle-1\rangle\cong C_6\), where
+\(c=[x,y]\). The two images of \(a,b\) give the coordinate steps of
+\(C_6^2\), by the Chinese remainder theorem. For
+\(\epsilon\in\{-1,1\}^6\) put
+\(R(\epsilon)=\prod_{k=1}^6\bigl(a^{5\epsilon_k}b\bigr)\), where each power
+stands for five successive letters of that sign. The fourth word in
+Table~\ref{tab:torus} is the concatenation
+\[
+ \mathtt{aBABaB}\ \mathtt{ABBaba}\ \mathtt{bbbbba}\
+ \mathtt{bbaBBa}\ \mathtt{bbbAAb}\ \mathtt{baBaba}.
+\]
+Reading the words in \(C_6^2\) gives 36 distinct initial vertices in
+each case. Multiplication in \(H_3(\F_3)\) and \(Q_8\) gives the voltages
+in the table. Thus this graph also has a Hamilton cycle, of length \(216\).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Word & Voltage & Order & Components & Length\\
+\midrule
+\(R(+,+,+,-,-,-)\) & \((1,1)\) & 1 & 6 & 36\\
+\(R(+,+,+,+,+,+)\) & \((1,-1)\) & 2 & 3 & 72\\
+\(R(+,+,-,+,-,-)\) & \((c^2,1)\) & 3 & 2 & 108\\
+Fourth word & \((c^2,-1)\) & 6 & 1 & 216\\
+\bottomrule
+\end{tabular}
+\caption{Repeated lifts from the same 36-vertex torus with the same labels.}
+\label{tab:torus}
+\end{table}
+
+\paragraph{Parity of the number of layers.}
+In \(Q_8\) put \(T=\{i,i^{-1},j,j^{-1}\}\) and \(u=-1\). The character
+\(Q_8\to C_2\) sending both \(i\) and \(j\) to \(1\) sends \(u=i^2\) to
+\(0\). Hence every element of \(Tu\) has character value \(1\), and
+a product of an odd number of such factors cannot return to the identity.
+This explains the odd-order hypothesis in Lemma~\ref{lem:growth}.
+The central construction can work even for a small cyclic prime. For
+instance, take \(D_4\) to be the dihedral group of order eight with rotation
+\(d\) of order four and a reflection \(e\). In \(D_4\times D_4\) the Frattini subgroup is
+\(\langle(d^2,1),(1,d^2)\rangle\), central of order four. In the product
+with \(C_{25}\), lift \((d,1),(e,1),(1,d),(1,e)\) with cyclic coordinates
+\(5,10,15,20\) and adjoin \(((d^2,d^2),1)\), of order \(50\). The quotient
+path has \(32\) vertices and the construction joins \(32\) columns into
+one cycle of length \(1600\).
+
+The general Hamilton-cycle question for finite nilpotent Cayley graphs
+remains open. Two noncyclic Sylow factors can leave a fibre unreachable
+by repetition of a single word. With several cyclic primes one must
+coordinate the voltages, as Proposition~\ref{prop:crt} illustrates.
+For a single cyclic prime below our bound the minors can still suffice
+for a particular basis, but the uniform argument gives no conclusion.
+For a general \(2\)-group the case in which all unit-coordinate labels
+project to noncentral elements of \(\Phi(P)\) remains outside
+Theorem~\ref{thm:main}.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem,
+directed the proof strategy, and take responsibility for the content of
+the paper. AI assistants (Codex and Antigravity) contributed to proof
+exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{GMnil}
+Ebrahim Ghaderpour and Dave Witte Morris,
+Cayley graphs on nilpotent groups with cyclic commutator subgroup are
+hamiltonian, \href{https://doi.org/10.26493/1855-3974.280.8d3}
+{\emph{Ars Math. Contemp.} \textbf{7} (2014), no.~1, 55--72}.
+
+\bibitem{LM}
+Bowen Li and Abhishek Methuku, A nearly linear bound for the Lov\'asz conjecture,
+2026, \href{https://arxiv.org/abs/2609.38135}{arXiv:2609.38135}.
+
+\bibitem{MZ}
+Jie Ma and Ziyuan Zhao, Linear circumference in vertex-transitive graphs, 2026,
+\href{https://arxiv.org/abs/2610.02053}{arXiv:2610.02053}.
+
+\bibitem{MMM}
+Farzad Maghsoudi, Dragan Maru\v{s}i\v{c} and Bobby Miraftab,
+Hamilton cycles in vertex-transitive graphs of prime-power order, 2026,
+\href{https://arxiv.org/abs/2611.13415}{arXiv:2611.13415}.
+
+\bibitem{MW}
+Dave Witte Morris and Kirsten Wilk, Cayley graphs of order \(kp\) are hamiltonian
+for \(k<48\), \href{https://doi.org/10.26493/2590-9770.1250.763}
+{\emph{Art Discrete Appl. Math.} \textbf{3} (2020), no.~2, P2.02}.
+
+\bibitem{Witte}
+Dave Witte, Cayley digraphs of prime-power order are hamiltonian,
+\href{https://doi.org/10.1016/0095-8956(86)90068-7}
+{\emph{J. Combin. Theory Ser. B} \textbf{40} (1986), no.~1, 107--112}.
+
+\bibitem{WMpath}
+Dave Witte Morris, 2-generated Cayley digraphs on nilpotent groups have
+hamiltonian paths, \href{https://doi.org/10.55016/ojs/cdm.v7i1.62051}
+{\emph{Contrib. Discrete Math.} \textbf{7} (2012), no.~1, 41--47}.
+
+\bibitem{WMweights}
+Dave Witte Morris, Infinitely many nonsolvable groups whose Cayley graphs
+are hamiltonian, \href{https://doi.org/10.13069/jacodesmath.66457}
+{\emph{J. Algebra Comb. Discrete Struct. Appl.} \textbf{3} (2016), no.~1,
+13--30}.
+\end{thebibliography}
+\end{document}
